@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Historia del Ingeniero</title>
+  <meta name="description" content="Un recorrido claro y accesible por la historia de la ingeniería y del oficio del ingeniero, desde las civilizaciones antiguas hasta el siglo XXI."/>
+  <style>
+    /* ====== Reset + Variables ====== */
+    :root{
+      --bg: #0f172a;          /* slate-900 */
+      --surface: #111827;     /* gray-900 */
+      --muted: #94a3b8;       /* slate-400 */
+      --text: #e5e7eb;        /* gray-200 */
+      --primary: #38bdf8;     /* sky-400 */
+      --accent: #f59e0b;      /* amber-500 */
+      --ring: rgba(56,189,248,.35);
+      --code-bg: #0b1220;
+      --chip: #1f2937;        /* gray-800 */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 15% 0%, #0b1220 0%, var(--bg) 60%), var(--bg);
+      color:var(--text); line-height:1.6;
+    }
+    a{color:var(--primary); text-decoration:none}
+    a:focus, button:focus, summary:focus{outline:2px solid var(--ring); outline-offset:2px}
+
+    /* ====== Layout ====== */
+    header{
+      position: sticky; top:0; z-index:10;
+      background: linear-gradient(180deg, rgba(17,24,39,.95), rgba(17,24,39,.7));
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(148,163,184,.15);
+    }
+    .wrap{max-width:1050px; margin:0 auto; padding:1rem 1rem}
+    .brand{display:flex; align-items:center; gap:.75rem}
+    .brand .dot{width:.9rem; height:.9rem; border-radius:999px; background:var(--primary); box-shadow:0 0 0 .25rem var(--ring)}
+    nav{display:flex; gap:.75rem; flex-wrap:wrap}
+    nav a{padding:.4rem .7rem; border-radius:999px; background:rgba(148,163,184,.08); border:1px solid rgba(148,163,184,.15)}
+    nav a:hover{background:rgba(148,163,184,.15)}
+
+    main{padding:2rem 1rem}
+    .hero{max-width:1050px; margin:0 auto 2rem; padding:1.25rem 1.25rem 1.5rem; background:linear-gradient(180deg, rgba(148,163,184,.08), rgba(148,163,184,.03)); border:1px solid rgba(148,163,184,.15); border-radius:1rem}
+    h1{font-size: clamp(1.8rem, 2.4vw + 1rem, 3rem); line-height:1.15; margin:.25rem 0 .5rem}
+    .subtitle{color:var(--muted); font-size:clamp(1rem, .5vw + .8rem, 1.125rem)}
+
+    .grid{display:grid; gap:1rem; grid-template-columns: 1fr}
+    @media (min-width: 900px){
+      .grid{grid-template-columns: 2fr 1fr}
+    }
+
+    section.card, aside.card{
+      background: rgba(17,24,39,.65);
+      border:1px solid rgba(148,163,184,.15);
+      border-radius:1rem; padding:1.25rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    section.card + section.card{margin-top:1rem}
+    h2{font-size:clamp(1.25rem, .8vw + 1rem, 1.6rem); margin:.25rem 0 1rem}
+    h3{font-size:1.05rem; margin:1rem 0 .25rem}
+
+    .timeline{position:relative; margin: .5rem 0 0 .25rem; padding-left:1.15rem}
+    .timeline::before{content:""; position:absolute; left:.35rem; top:.2rem; bottom:.2rem; width:2px; background:linear-gradient(180deg, var(--primary), transparent)}
+    .titem{position:relative; margin:.75rem 0; padding-left:.75rem}
+    .titem::marker{content:""}
+    .titem::before{content:""; position:absolute; left:-.2rem; top:.45rem; width:.55rem; height:.55rem; border:2px solid var(--primary); border-radius:999px; background:var(--chip)}
+
+    .pill{display:inline-flex; align-items:center; gap:.4rem; background:var(--chip); border:1px solid rgba(148,163,184,.18); border-radius:999px; padding:.2rem .55rem; font-size:.85rem; color:var(--muted)}
+
+    blockquote{margin:1rem 0; padding:1rem; border-left:3px solid var(--accent); background:rgba(245,158,11,.08); color:#fde68a; border-radius:.5rem}
+    kbd{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        background:var(--code-bg); border:1px solid rgba(148,163,184,.18); padding:.15rem .35rem; border-radius:.35rem; font-size:.85em}
+
+    details{background: rgba(148,163,184,.06); border:1px solid rgba(148,163,184,.2); border-radius:.8rem; padding:.75rem 1rem; margin:.75rem 0}
+    details[open]{background: rgba(148,163,184,.1)}
+    details summary{cursor:pointer; font-weight:600}
+
+    .chips{display:flex; gap:.5rem; flex-wrap:wrap}
+    .list-clean{list-style:none; padding-left:0; margin:0}
+
+    footer{margin:2rem 0; color:var(--muted); text-align:center}
+
+    /* Print-friendly */
+    @media print{
+      header, nav, .hero{display:none}
+      body{background:white; color:black}
+      section.card, aside.card{border:1px solid #ddd; box-shadow:none}
+      a{color:#0645ad}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap" style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap">
+      <div class="brand" aria-label="Marca del sitio">
+        <span class="dot" aria-hidden="true"></span>
+        <strong>Historia del Ingeniero</strong>
+      </div>
+      <nav aria-label="Secciones del sitio">
+        <a href="#que-es">¿Qué es ser ingeniero?</a>
+        <a href="#linea-de-tiempo">Línea de tiempo</a>
+        <a href="#roles">Roles y ética</a>
+        <a href="#hoy">Siglo XXI</a>
+        <a href="#recursos">Glosario</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>La historia del ingeniero</h1>
+      <p class="subtitle">Un viaje desde los primeros constructores de la Antigüedad hasta los profesionales que hoy diseñan infraestructuras, software, dispositivos y soluciones complejas para la sociedad.</p>
+      <div class="chips" role="list" aria-label="Etiquetas clave">
+        <span class="pill" role="listitem">Antigüedad</span>
+        <span class="pill" role="listitem">Edad Media</span>
+        <span class="pill" role="listitem">Renacimiento</span>
+        <span class="pill" role="listitem">Revolución Industrial</span>
+        <span class="pill" role="listitem">Era Digital</span>
+      </div>
+    </div>
+
+    <div class="wrap grid">
+      <!-- COLUMNA PRINCIPAL -->
+      <div>
+        <section id="que-es" class="card" aria-labelledby="t-que-es">
+          <h2 id="t-que-es">¿Qué significa ser ingeniero?</h2>
+          <p>El término <em>ingeniero</em> proviene del latín <strong><abbr title="ingenium: talento, inventiva">ingenium</abbr></strong>, asociado a la capacidad de concebir soluciones útiles mediante el conocimiento y la creatividad. A lo largo del tiempo, el rol del ingeniero ha integrado matemáticas, ciencias naturales, técnicas artesanales y gestión para transformar ideas en obras, máquinas, procesos y servicios.</p>
+          <blockquote>“La ingeniería es el arte de aplicar la ciencia para crear lo útil y resolver lo difícil.”</blockquote>
+          <p>Más que construir objetos, el ingeniero diseña sistemas que funcionan bajo restricciones reales: recursos, seguridad, sostenibilidad, economía y ética.</p>
+        </section>
+
+        <section id="linea-de-tiempo" class="card" aria-labelledby="t-linea">
+          <h2 id="t-linea">Línea de tiempo del oficio</h2>
+          <ol class="timeline list-clean">
+            <li class="titem">
+              <h3>Antigüedad (≈3500 a. C. – 500 d. C.)</h3>
+              <p>Maestros constructores en Mesopotamia, Egipto, Grecia y Roma levantan canales, caminos, puentes y acueductos. Se sistematizan técnicas de <strong>medición</strong>, uso de palancas y poleas, y materiales como piedra y hormigón romano.</p>
+            </li>
+            <li class="titem">
+              <h3>Edad Media (≈500 – 1400)</h3>
+              <p>Surgen gremios y talleres. Innovaciones como molinos hidráulicos y de viento impulsan la agricultura y la metalurgia. La ingeniería militar perfecciona fortificaciones y mecanismos de asedio.</p>
+            </li>
+            <li class="titem">
+              <h3>Renacimiento (≈1400 – 1600)</h3>
+              <p>Con la observación y el método, se unifican arte, ciencia y técnica. Tratados de ingeniería describen máquinas, hidráulica y perspectiva. La figura del ingeniero se asocia a diseñadores de obras civiles, canales y dispositivos mecánicos.</p>
+            </li>
+            <li class="titem">
+              <h3>Revoluciones Científica e Industrial (≈1600 – 1900)</h3>
+              <p>La termodinámica y la máquina de vapor transforman el transporte y la manufactura. Nacen las primeras <strong>escuelas de ingeniería</strong> y se profesionaliza el título. Se expanden la ingeniería civil, mecánica, de minas y eléctrica.</p>
+            </li>
+            <li class="titem">
+              <h3>Siglo XX</h3>
+              <p>Electrónica, telecomunicaciones, aeronáutica y computación inauguran nuevas ramas. La gestión de proyectos, la confiabilidad y la seguridad se vuelven pilares, junto con normas y códigos técnicos.</p>
+            </li>
+            <li class="titem">
+              <h3>Siglo XXI</h3>
+              <p>La ingeniería integra <strong>software</strong>, datos y sostenibilidad. Surgen campos como inteligencia artificial aplicada, bioingeniería, energías renovables y robótica colaborativa. Se enfatiza la ética, la inclusión y el impacto ambiental.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="roles" class="card" aria-labelledby="t-roles">
+          <h2 id="t-roles">Competencias, roles y ética</h2>
+          <ul>
+            <li><strong>Modelar y analizar</strong> fenómenos físicos y sociales con matemáticas y herramientas computacionales.</li>
+            <li><strong>Diseñar</strong> soluciones bajo requisitos de rendimiento, costo, seguridad y sostenibilidad.</li>
+            <li><strong>Construir y probar</strong> prototipos; validar hipótesis y documentar resultados.</li>
+            <li><strong>Gestionar</strong> proyectos, riesgos, recursos y equipos multidisciplinares.</li>
+            <li><strong>Comunicar</strong> de forma clara a audiencias técnicas y no técnicas.</li>
+          </ul>
+          <p>La <strong>ética</strong> guía decisiones en escenarios con incertidumbre y múltiples actores: proteger la vida, el ambiente, la privacidad y el interés público es irrenunciable.</p>
+          <details>
+            <summary>Ejemplos de dilemas frecuentes</summary>
+            <ul>
+              <li>Equilibrar seguridad vs. presupuesto en infraestructuras críticas.</li>
+              <li>Uso responsable de datos y algoritmos en sistemas automatizados.</li>
+              <li>Elección de materiales con menor huella ambiental.</li>
+            </ul>
+          </details>
+        </section>
+
+        <section id="hoy" class="card" aria-labelledby="t-hoy">
+          <h2 id="t-hoy">El ingeniero hoy</h2>
+          <p>El trabajo del ingeniero moderno es inherentemente <em>interdisciplinar</em>. Combina hardware y software, conocimiento científico y contexto social. Herramientas como CAD/CAE, control de versiones, simulación, gestión ágil y análisis de datos son parte del día a día.</p>
+          <div class="chips" aria-label="Herramientas y prácticas actuales">
+            <span class="pill">CAD/CAE</span>
+            <span class="pill">Simulación</span>
+            <span class="pill">Control de versiones</span>
+            <span class="pill">Integración continua</span>
+            <span class="pill">Ciberseguridad</span>
+            <span class="pill">Eco-diseño</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- COLUMNA LATERAL -->
+      <aside class="card" aria-labelledby="t-datos">
+        <h2 id="t-datos">Datos rápidos</h2>
+        <ul>
+          <li><strong>Origen del término:</strong> del latín <em>ingenium</em> (talento, ingenio).</li>
+          <li><strong>Áreas clásicas:</strong> civil, mecánica, eléctrica, química, industrial.</li>
+          <li><strong>Áreas emergentes:</strong> software, datos, bioingeniería, ambiental, aeroespacial.</li>
+          <li><strong>Enfoques transversales:</strong> seguridad, calidad, sostenibilidad, ética profesional.</li>
+        </ul>
+
+        <h3 style="margin-top:1rem">Hitos clave</h3>
+        <ul>
+          <li>Acueductos y carreteras romanas.</li>
+          <li>Máquina de vapor y ferrocarriles.</li>
+          <li>Electricidad y redes de potencia.</li>
+          <li>Electrónica y computación.</li>
+          <li>Internet y la nube.</li>
+        </ul>
+
+        <details>
+          <summary>Glosario breve</summary>
+          <dl>
+            <dt><strong>Diseño</strong></dt>
+            <dd>Proceso iterativo para definir soluciones bajo requisitos y restricciones.</dd>
+            <dt><strong>Prototipo</strong></dt>
+            <dd>Versión inicial para aprender, medir y mejorar.</dd>
+            <dt><strong>Confiabilidad</strong></dt>
+            <dd>Probabilidad de que un sistema cumpla su función durante un tiempo dado.</dd>
+          </dl>
+        </details>
+      </aside>
+    </div>
+
+    <div class="wrap">
+      <section id="recursos" class="card" aria-labelledby="t-recursos">
+        <h2 id="t-recursos">Glosario ampliado</h2>
+        <p>Algunos conceptos esenciales que acompañan el oficio del ingeniero:</p>
+        <ul>
+          <li><strong>Especificación:</strong> descripción precisa de lo que un producto o sistema debe cumplir.</li>
+          <li><strong>Validación y verificación:</strong> comprobar que se construyó lo correcto (validación) y que se construyó correctamente (verificación).</li>
+          <li><strong>Gestión de riesgos:</strong> identificar peligros, evaluar probabilidad/impacto y mitigarlos.</li>
+          <li><strong>Estándares:</strong> normas técnicas que garantizan compatibilidad y seguridad.</li>
+        </ul>
+      </section>
+      <footer>
+        <p>© <span id="year"></span> Historia del Ingeniero — Documento educativo (sin imágenes).</p>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    // Año automático en el pie
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
